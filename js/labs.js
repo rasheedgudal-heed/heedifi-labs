@@ -9,7 +9,14 @@ var FORM_E={email:'entry.1881469925',product:'entry.1201429447',source:'entry.14
 var LAB=document.body.getAttribute('data-lab')||'';
 var q;try{q=new URLSearchParams(location.search);}catch(e){q={get:function(){return null;}};}
 function $(id){return document.getElementById(id);}
-function track(ev,detail){try{if(window.heedifiTrack)window.heedifiTrack(ev,(LAB+(detail?':'+detail:'')).slice(0,40));}catch(e){}}
+var SLUG=(location.pathname.split('/').filter(Boolean).pop()||'').replace('labs','');
+function track(ev,detail){try{if(window.heedifiTrack)window.heedifiTrack(ev,(ev==='checkout_clicked'?detail:SLUG)||SLUG);}catch(e){}}
+
+// Thank-you state after a paid checkout (?paid=1)
+(function(){if(q.get('paid')!=='1')return;var m=document.getElementById('top');if(!m)return;
+var d=document.createElement('div');d.className='wrap';d.setAttribute('role','status');
+d.innerHTML='<div class="t-out t-paid"><p class="t-big"><strong>Thank you, your order is in.</strong></p><p>We\'ve emailed your confirmation. If we don\'t deliver by 9 January 2027, you get a full refund automatically. Questions: <a href="mailto:info@heedifi.com">info@heedifi.com</a></p></div>';
+m.insertBefore(d,m.firstChild);})();
 
 // Source tag for the waitlist
 (function(){var s=(q.get('utm_source')||q.get('ref')||'direct'),c=(q.get('utm_campaign')||'');var f=$('wl-source');if(f)f.value=s+(c?':'+c:'');})();
