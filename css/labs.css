@@ -28,3 +28,4 @@ footer .foot-brand{display:flex;align-items:center;gap:.5rem;font-weight:700;col
 footer .foot-brand img{border-radius:7px}
 @media (max-width:52rem){.hero-visual{display:none}}
 .t-paid{margin:1.25rem 0;border-color:var(--ok);background:var(--ok-soft)}
+.why-free{margin:.75rem 0 0;padding:.6rem .8rem;border-left:3px solid currentColor;font-size:.95rem;max-width:40rem}
