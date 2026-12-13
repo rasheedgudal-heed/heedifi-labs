@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://heedifi-api.heedifi.workers.dev/hr/; form-action 'none'; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your consultation | Tipping consultation kit</title>
+<meta name="description" content="Your private consultation page.">
+<link rel="canonical" href="https://labs.heedifi.com/tipping-consultation/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heedifi">
+<meta property="og:title" content="Your consultation | Tipping consultation kit">
+<meta property="og:description" content="Your private consultation page.">
+<meta property="og:url" content="https://labs.heedifi.com/tipping-consultation/app/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/labs.css"><link rel="stylesheet" href="/css/hr.css"><link rel="stylesheet" href="/css/v2.css">
+</head>
+<body data-hr="tipping-owner" class="hr-app">
+<a class="skip" href="#top">Skip to content</a>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="/tipping-consultation/"><img src="/img/favicon.svg" alt="" width="32" height="32">Tipping consultation kit<small class="by">by Heedifi</small></a>
+<nav class="nav" aria-label="Main"></nav>
+
+</div></header>
+<main id="top"><div class="wrap">
+<div id="hr-msg" class="t-out" role="status" aria-live="polite" hidden></div>
+
+<section id="setup" hidden aria-labelledby="setup-h">
+<div class="section-head"><p class="kicker">Step 1 of 3</p><h1 id="setup-h">Tell us how tips work</h1><p>Describe the policy you're consulting on: your current arrangement, or the change you're proposing. Staff see this on the survey. You can save and come back.</p></div>
+<form id="setup-form" class="tool" novalidate>
+<div class="row"><div><label for="s-employer">Employer (legal name)</label><input id="s-employer" maxlength="120" required placeholder="e.g. Anchor Inns Ltd"></div>
+<div><label for="s-venue">Venue</label><input id="s-venue" maxlength="120" required placeholder="e.g. The Anchor, Bristol"></div></div>
+<fieldset><legend>This consultation is about</legend>
+<label class="inline"><input type="radio" name="reason" value="create" checked> Creating our first tipping policy</label>
+<label class="inline"><input type="radio" name="reason" value="update"> Changing our tipping policy</label>
+<label class="inline"><input type="radio" name="reason" value="review"> Reviewing our tipping policy</label></fieldset>
+<fieldset><legend>What the policy covers</legend>
+<label class="inline"><input type="checkbox" name="tip_types" value="card_tips"> Tips paid by card</label>
+<label class="inline"><input type="checkbox" name="tip_types" value="cash_tips"> Cash tips</label>
+<label class="inline"><input type="checkbox" name="tip_types" value="service_charge"> Service charges</label></fieldset>
+<div><label for="s-who">Who gets a share</label><textarea id="s-who" maxlength="600" required placeholder="e.g. All front of house and kitchen staff who worked the shift, including agency workers"></textarea></div>
+<div><label for="s-split">How the split is worked out</label><textarea id="s-split" maxlength="1200" required placeholder="e.g. Pooled weekly and shared by hours worked. Supervisors get the same rate per hour."></textarea></div>
+<div class="row"><div><label for="s-deduct">Deductions <span class="opt">(or "none")</span></label><input id="s-deduct" maxlength="400" placeholder="e.g. none"></div>
+<div><label for="s-when">When tips are paid</label><input id="s-when" maxlength="200" placeholder="e.g. With wages, by the end of the following month"></div></div>
+<div class="row"><div><label class="inline"><input type="checkbox" id="s-tronc"> We use a tronc</label></div>
+<div><label for="s-troncmaster">Troncmaster <span class="opt">(if any)</span></label><input id="s-troncmaster" maxlength="120"></div></div>
+<div><label for="s-q1">Extra questions for staff <span class="opt">(optional, up to 3)</span></label>
+<input id="s-q1" maxlength="200" placeholder="e.g. Should tips be paid weekly instead of monthly?"><input id="s-q2" maxlength="200"><input id="s-q3" maxlength="200"></div>
+<div class="row"><div><label for="s-days">Survey stays open for</label><select id="s-days"><option value="3">3 days</option><option value="5">5 days</option><option value="7" selected>7 days</option><option value="10">10 days</option><option value="14">14 days</option></select></div>
+<div><label for="s-contact">Who staff can ask about it</label><input id="s-contact" maxlength="120" placeholder="e.g. Jo Smith, General Manager"></div></div>
+<p class="hint">If you have a recognised trade union or employee representatives, Acas says to consult through them; talk to them before you open the survey.</p>
+<p class="wl-error" role="alert" id="setup-err"></p>
+<div class="ctas"><button class="btn btn-primary" type="submit" data-open="1">Open the staff survey</button> <button class="btn btn-secondary" type="button" id="setup-save">Save and finish later</button></div>
+</form>
+</section>
+
+<section id="open" hidden aria-labelledby="open-h">
+<div class="section-head"><p class="kicker">Step 2 of 3</p><h1 id="open-h">Your survey is open</h1><p>Share this link with every worker the policy covers. It closes on <strong id="o-closes"></strong>.</p></div>
+<div class="tool">
+<label for="o-link">Survey link</label><input id="o-link" readonly>
+<div class="ctas"><button class="btn btn-primary" type="button" id="o-copy">Copy link</button> <a class="btn btn-secondary" id="o-wa" href="#" rel="noopener">Share on WhatsApp</a> <button class="btn btn-secondary" type="button" id="o-print">Print QR poster</button></div>
+<p class="t-big">Answers so far: <strong id="o-count">0</strong></p>
+<p class="hint">Answers are anonymous: you will see them only when the survey closes. Tip: mention it at a team briefing and pin the link in your group chat.</p>
+<button class="btn btn-ghost" type="button" id="o-close">Close the survey now</button>
+</div>
+<div class="poster" id="poster" aria-hidden="true">
+<p class="poster-h">Have your say on how tips are shared</p>
+<p id="poster-venue"></p>
+<div id="poster-qr"></div>
+<p>Scan to answer 4 short questions. It's anonymous: don't write your name.</p>
+<p id="poster-closes"></p>
+</div>
+</section>
+
+<section id="closing" hidden><div class="t-out" role="status"><p class="t-big"><strong>The survey has closed.</strong></p><p>We're preparing your documents now. They're usually ready within the hour, and we'll email you. Refresh this page to check.</p></div></section>
+
+<section id="docs" hidden aria-labelledby="docs-h">
+<div class="section-head"><p class="kicker">Step 3 of 3</p><h1 id="docs-h">Your documents</h1>
+<p>Print each one or choose "Save as PDF" in the print window. What to do next: share the anonymised summary and the staff notice with your workers; keep the feedback record and make it available to them; check and edit the draft policy before you adopt it. Not legal advice.</p>
+<div class="ctas doc-btns"><button class="btn btn-primary" type="button" data-print="d-summary">Print summary</button> <button class="btn btn-secondary" type="button" data-print="d-record">Print record</button> <button class="btn btn-secondary" type="button" data-print="d-policy">Print draft policy</button> <button class="btn btn-secondary" type="button" data-print="d-notice">Print staff notice</button></div></div>
+<div id="docs-out"></div>
+</section>
+</div></main>
+<footer><div class="wrap wide">
+<p class="foot-brand"><img src="/img/favicon.svg" alt="" width="28" height="28">Tipping consultation kit</p>
+<p>Tipping consultation kit is made by Heedifi Ltd. It helps you organise the work; it is not legal advice. For advice on your situation, contact <a href="https://www.acas.org.uk/contact" rel="noopener">Acas</a> or a solicitor.</p>
+<ul class="foot-links"><li><a href="mailto:info@heedifi.com">info@heedifi.com</a></li><li><a href="/hr-terms/#privacy">Privacy</a></li><li><a href="/hr-terms/">Terms and data processing</a></li></ul>
+<div class="foot-legal"><p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered.</p></div>
+</div></footer>
+<script defer src="/js/vendor/qrcode.js"></script>
+<script defer src="/js/hr.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "228b13600c8a42739315859d781ea232"}'></script>
+</body>
+</html>
