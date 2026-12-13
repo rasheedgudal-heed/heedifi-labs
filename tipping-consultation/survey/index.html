@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://heedifi-api.heedifi.workers.dev/hr/survey; form-action 'none'; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Staff survey: tipping policy</title>
+<meta name="description" content="Anonymous staff survey on a tipping policy.">
+<link rel="canonical" href="https://labs.heedifi.com/tipping-consultation/survey/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heedifi">
+<meta property="og:title" content="Staff survey: tipping policy">
+<meta property="og:description" content="Anonymous staff survey on a tipping policy.">
+<meta property="og:url" content="https://labs.heedifi.com/tipping-consultation/survey/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/labs.css"><link rel="stylesheet" href="/css/hr.css"><link rel="stylesheet" href="/css/v2.css">
+</head>
+<body data-hr="tipping-survey" class="hr-app">
+<main id="top"><div class="wrap narrow">
+<div id="hr-msg" class="t-out" role="status" aria-live="polite" hidden></div>
+<section id="survey" hidden aria-labelledby="sv-h">
+<p class="kicker" id="sv-venue"></p>
+<h1 id="sv-h">Have your say on how tips are shared</h1>
+<p>Your employer is consulting staff on its tipping policy. This takes about 2 minutes. <strong>It's anonymous:</strong> we don't ask for your name or email and don't store your IP address. Please don't write your name or anyone else's in the comments.</p>
+<div class="proposal" id="sv-proposal"></div>
+<form id="sv-form" class="tool" novalidate>
+<fieldset><legend>1. How do you feel about this policy?</legend>
+<label class="inline"><input type="radio" name="view" value="agree"> I agree with it</label>
+<label class="inline"><input type="radio" name="view" value="mostly_agree"> I mostly agree</label>
+<label class="inline"><input type="radio" name="view" value="unsure"> I'm not sure</label>
+<label class="inline"><input type="radio" name="view" value="disagree"> I disagree with it</label></fieldset>
+<fieldset><legend>2. Is the way tips are split fair?</legend>
+<label class="inline"><input type="radio" name="fair" value="yes"> Yes</label>
+<label class="inline"><input type="radio" name="fair" value="partly"> Partly</label>
+<label class="inline"><input type="radio" name="fair" value="no"> No</label>
+<label class="inline"><input type="radio" name="fair" value="unsure"> Not sure</label></fieldset>
+<div><label for="sv-role">3. Which best describes your role? <span class="opt">(roles with fewer than 3 answers are grouped together)</span></label>
+<select id="sv-role"><option value="prefer_not">Prefer not to say</option><option value="front_of_house">Front of house</option><option value="kitchen">Kitchen</option><option value="bar">Bar</option><option value="housekeeping">Housekeeping</option><option value="supervisor">Supervisor or manager</option><option value="other">Other</option></select></div>
+<div><label for="sv-comment">4. Anything you'd change or want your employer to know? <span class="opt">(optional)</span></label><textarea id="sv-comment" maxlength="1500"></textarea></div>
+<div id="sv-extra"></div>
+<p class="wl-error" role="alert" id="sv-err"></p>
+<button class="btn btn-primary btn-block" type="submit">Send my answers</button>
+<p class="hint">Your employer gets an anonymised summary and a record of all answers, including comments as written. Survey run by Heedifi Ltd for your employer. <a href="/hr-terms/#staff">How we handle your answers</a>.</p>
+</form>
+</section>
+</div></main>
+<footer class="slim"><div class="wrap narrow"><p class="t-small">Survey run by Heedifi Ltd for your employer. Company no. 17588604, 66 Paul Street, London EC2A 4NA. <a href="/hr-terms/#staff">How we handle your answers</a>.</p></div></footer>
+<script defer src="/js/hr.js"></script>
+</body>
+</html>

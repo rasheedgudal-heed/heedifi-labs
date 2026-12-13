@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; connect-src 'self' https://heedifi-api.heedifi.workers.dev/hr/; form-action 'none'; base-uri 'none'; object-src 'none'; font-src 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your team | Probation clock</title>
+<meta name="description" content="Your private probation clock page.">
+<link rel="canonical" href="https://labs.heedifi.com/probation-clock/app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heedifi">
+<meta property="og:title" content="Your team | Probation clock">
+<meta property="og:description" content="Your private probation clock page.">
+<meta property="og:url" content="https://labs.heedifi.com/probation-clock/app/">
+<meta property="og:locale" content="en_GB">
+<meta name="theme-color" content="#1f3f7a">
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/brand.css">
+<link rel="stylesheet" href="/css/landing.css">
+<link rel="stylesheet" href="/css/labs.css"><link rel="stylesheet" href="/css/hr.css"><link rel="stylesheet" href="/css/v2.css">
+</head>
+<body data-hr="probation-owner" class="hr-app">
+<a class="skip" href="#top">Skip to content</a>
+<header class="top"><div class="wrap wide">
+<a class="brand" href="/probation-clock/"><img src="/img/favicon.svg" alt="" width="32" height="32">Probation clock<small class="by">by Heedifi</small></a>
+<nav class="nav" aria-label="Main"></nav>
+
+</div></header>
+<main id="top"><div class="wrap">
+<div id="hr-msg" class="t-out" role="status" aria-live="polite" hidden></div>
+<section id="staff" hidden aria-labelledby="staff-h">
+<div class="section-head"><h1 id="staff-h">Your team</h1><p>Add each person's name (initials are fine), start date and probation length. Upload a CSV or type them in. You can update the list at any time; reminders follow the latest list.</p></div>
+<form id="staff-form" class="tool" novalidate>
+<div class="row"><div><label for="p-employer">Employer</label><input id="p-employer" maxlength="120" placeholder="e.g. Anchor Inns Ltd"></div>
+<div><label for="p-manager">Manager who signs the letters</label><input id="p-manager" maxlength="120" placeholder="e.g. Jo Smith"></div></div>
+<div><label for="p-csv">Upload a staff list <span class="opt">(CSV: name, start date, probation months)</span></label><input id="p-csv" type="file" accept=".csv,text/csv">
+<p class="hint">Dates as 2026-10-01 or 01/10/2026. <a href="#" id="p-template">Download a CSV template</a>.</p></div>
+<div class="table-wrap"><table class="doc-table staff-table"><thead><tr><th>Name</th><th>Start date</th><th>Probation</th><th><span class="sr-only">Remove</span></th></tr></thead><tbody id="p-rows"></tbody></table></div>
+<div class="ctas"><button class="btn btn-secondary" type="button" id="p-add">Add a person</button></div>
+<p class="wl-error" role="alert" id="p-err"></p>
+<button class="btn btn-primary" type="submit">Save and show dates</button>
+</form>
+</section>
+<section id="results" hidden aria-labelledby="res-h">
+<div class="section-head"><h2 id="res-h">Dates and letters</h2>
+<p>We'll email you a week before each review date for 12 months from your order. Not legal advice.</p>
+<div class="ctas"><button class="btn btn-primary" type="button" id="p-ics">Add all review dates to my calendar</button> <button class="btn btn-secondary" type="button" id="p-print">Print timeline</button></div></div>
+<div class="table-wrap"><table class="doc-table" id="p-timeline"><thead><tr><th>Name</th><th>Started</th><th>Month-4 review</th><th>Month-5 review</th><th>Probation ends</th><th>Right starts</th></tr></thead><tbody></tbody></table></div>
+<p class="hint">"Right starts" is the first effective date of termination (usually the last day of notice) on which this person has the 6 months' service needed to claim unfair dismissal (<a class="src" href="https://www.acas.org.uk/dismissals/law-changes" rel="noopener">Acas</a>, checked 13 December 2026).</p>
+<div id="p-letters"></div>
+</section>
+</div></main>
+<footer><div class="wrap wide">
+<p class="foot-brand"><img src="/img/favicon.svg" alt="" width="28" height="28">Probation clock</p>
+<p>Probation clock is made by Heedifi Ltd. It helps you organise the work; it is not legal advice. For advice on your situation, contact <a href="https://www.acas.org.uk/contact" rel="noopener">Acas</a> or a solicitor.</p>
+<ul class="foot-links"><li><a href="mailto:info@heedifi.com">info@heedifi.com</a></li><li><a href="/hr-terms/#privacy">Privacy</a></li><li><a href="/hr-terms/">Terms and data processing</a></li></ul>
+<div class="foot-legal"><p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered.</p></div>
+</div></footer>
+<script defer src="/js/hr.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "228b13600c8a42739315859d781ea232"}'></script>
+</body>
+</html>
