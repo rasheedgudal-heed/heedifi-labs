@@ -30,7 +30,7 @@ function printOnly(id){var src=$(id);if(!src)return;var a=$('print-area');if(!a)
   document.body.classList.add('printing');window.print();setTimeout(function(){document.body.classList.remove('printing');a.innerHTML='';},500);}
 function download(name,type,text){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);}
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-print]');if(t){ev.preventDefault();printOnly(t.getAttribute('data-print'));}});
-function badLink(e){msg('<p class="t-big"><strong>'+esc(e.message)+'</strong></p><p>Open the link in your order email. Lost it? Email <a href="mailto:info@heedifi.com">info@heedifi.com</a> from the address you paid with.</p>','t-warn');}
+function badLink(e){msg('<p class="t-big"><strong>'+esc(e.message)+'</strong></p><p>Open the link in your order email. Lost it? <a href="/link/">Get it emailed again</a>, or email <a href="mailto:info@heedifi.com">info@heedifi.com</a> from the address you paid with.</p>','t-warn');}
 
 // ---------- Free probation calculator ----------
 (function(){var f=$('pc-form');if(!f)return;var out=$('pc-out');
