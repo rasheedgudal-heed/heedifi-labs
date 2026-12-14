@@ -140,14 +140,21 @@ Array.prototype.forEach.call(forms,function(f){f.addEventListener('submit',funct
 // ---------- Pre-order checkout ----------
 (function(){if(!window.fetch||!window.AbortController)return;
 var links=document.querySelectorAll('a.paylink');
+function fail(a,fallback,msg){
+if(/^https:\/\/checkout\.revolut\.com\//.test(fallback)){location.href=fallback;return;}
+a.textContent='Try again';a.removeAttribute('aria-busy');a.removeAttribute('aria-disabled');
+var n=a.nextElementSibling;if(!n||!n.classList||!n.classList.contains('pay-err')){n=document.createElement('p');n.className='pay-err fine';n.setAttribute('role','status');a.parentNode.insertBefore(n,a.nextSibling);}
+n.textContent='';n.appendChild(document.createTextNode(msg+' Or email '));var m=document.createElement('a');m.href=fallback;m.textContent='info@heedifi.com';n.appendChild(m);n.appendChild(document.createTextNode(' and we’ll send you a payment link.'));
+}
 function start(a){var fb=a.href,done=false,ctl=new AbortController();
   function go(u){if(done)return;done=true;clearTimeout(t);location.href=u;}
-  var t=setTimeout(function(){ctl.abort();go(fb);},4000);a.dataset.label=a.textContent;a.textContent='Opening secure checkout…';a.setAttribute('aria-busy','true');
+  function bad(msg){if(done)return;done=true;clearTimeout(t);fail(a,fb,msg);}
+  var t=setTimeout(function(){ctl.abort();bad('Checkout is taking longer than usual.');},10000);a.dataset.label=a.textContent;a.textContent='Opening secure checkout…';a.setAttribute('aria-busy','true');
   track('checkout_clicked',a.dataset.plan||'');
   fetch(API+'/checkout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',signal:ctl.signal,body:JSON.stringify({product:'lab',plan:a.dataset.plan||'',utm_source:q.get('utm_source'),utm_medium:q.get('utm_medium'),utm_campaign:q.get('utm_campaign')})})
-  .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+  .then(function(r){if(r.status===429)throw new Error('busy');if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
   .then(function(d){var u=new URL(d&&d.checkout_url);if(u.protocol!=='https:')throw new Error('bad url');go(u.href);})
-  .catch(function(){go(fb);});}
+  .catch(function(e){bad(e&&e.message==='busy'?'Too many attempts from here. Please wait a few minutes.':'Checkout didn\u2019t open.');});}
 Array.prototype.forEach.call(links,function(a){a.addEventListener('click',function(ev){if(ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;ev.preventDefault();if(a.getAttribute('aria-busy')!=='true')start(a);});});
 window.addEventListener('pageshow',function(){Array.prototype.forEach.call(links,function(a){if(a.dataset.label){a.textContent=a.dataset.label;a.removeAttribute('aria-busy');}});});
 })();
