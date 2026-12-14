@@ -45,3 +45,6 @@
 .hr-mini td{vertical-align:middle;line-height:1.3}
 .jump{display:none}
 @media (max-width:52rem){.jump{display:inline-block;margin:.4rem 0 0}}
+
+.bundle-box{margin:1.2rem 0 0;padding:1rem 1.2rem;border:2px dashed var(--accent,#1f3f7a);border-radius:var(--r,10px);display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.bundle-box p{margin:0;flex:1 1 20rem}
