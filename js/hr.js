@@ -43,8 +43,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
   out.innerHTML='<p class="t-big">Unfair dismissal right starts: <strong>'+fmt(p)+'</strong></p>'+
    '<p>'+(already?'This person already has the right.':p.getTime()===LAW.getTime()?'This person will have 6 months\' service by then, so the right applies from 1 January 2027, when the change starts.':'That\'s 6 months\' continuous service, under the rules for dismissals from 1 January 2027.')+'</p>'+
    '<table class="t-table"><tbody>'+rows+'</tbody></table>'+
-   '<p class="t-small">The date that counts is the effective date of termination, usually the last day of notice, not the day a decision is made. A guide only, not legal advice.</p>'+
-   '<p><a class="btn btn-primary" href="#price">Do this for my whole team, £19</a></p>';
+   '<p class="t-small">The date that counts is the effective date of termination, usually the last day of notice, not the day a decision is made. A guide only, not legal advice.</p>';
   out.hidden=false;out.focus();
   try{if(window.heedifiTrack)window.heedifiTrack('tool_used','probation-clock');}catch(e){}
 });})();
