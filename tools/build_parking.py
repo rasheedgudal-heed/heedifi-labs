@@ -12,6 +12,9 @@ import os
 BASE = 'https://labs.heedifi.com'
 ROOT = 'parking'
 CHECKED = '25 December 2026'
+# Phase 2 switch: PARKING_PHASE2=1 python3 tools/build_parking.py swaps "Notify me" for the £9.99
+# checkout. Only after Ops confirms the ICO fee is paid AND the API's PARKING_ON is "on".
+PHASE2 = os.environ.get('PARKING_PHASE2') == '1'
 
 # Facts we rely on, with sources. Only facts listed here appear on the pages.
 FACTS = {
@@ -27,7 +30,8 @@ FACTS = {
 }
 
 CSP = ("default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; "
-       "img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/e; "
+       "img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://heedifi-api.heedifi.workers.dev/e"
+       + (" https://heedifi-api.heedifi.workers.dev/checkout" if PHASE2 else "") + "; "
        "base-uri 'none'; object-src 'none'; font-src 'self'; form-action 'none'")
 
 OPERATORS = [
@@ -108,7 +112,7 @@ def page(path, title, desc, h1, lede, body, kicker='Private parking tickets', fa
 {faq_html}
 </main>
 <footer><div class="wrap wide"><div class="foot-legal"><p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered. <a href="mailto:info@heedifi.com">info@heedifi.com</a>. <a href="/{ROOT}/privacy/">Privacy</a></p></div></div></footer>
-<script defer src="/js/{script}"></script>
+<script defer src="/js/{script}"></script>{'<script defer src="/js/labs.js"></script>' if PHASE2 and script == 'parking.js' else ''}
 <script defer src="/js/funnel.js" data-site="lab"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "228b13600c8a42739315859d781ea232"}}'></script>
 </body></html>
@@ -172,15 +176,18 @@ CHECKER = f"""<section id="check" aria-labelledby="check-h"><div class="wrap">
 <p class="labnote">Runs in your browser: nothing you enter is sent to us or kept. You may have grounds to appeal; nobody can promise an outcome. Not legal advice.</p>
 </div></section>"""
 
+NOTIFY_BTN = """<button class="btn btn-primary" type="button" id="pk-notify">Notify me</button>
+<p class="t-small" id="pk-notify-msg" aria-live="polite">We don't take your email yet. Pressing the button just tells us you want it. Bookmark this page: it goes live here.</p>"""
+BUY = """<a class="btn btn-primary btn-lg paylink" data-plan="pk_ticket" href="mailto:info@heedifi.com?subject=Parking%20ticket%20service%20(%C2%A39.99)">Start my appeal: £9.99</a>
+<p class="t-small">Secure card payment by Revolut. Full refund within 14 days if you change your mind.</p>"""
 NOTIFY = f"""<section id="notify" aria-labelledby="notify-h" class="alt"><div class="wrap">
 <div class="offer"><div>
-<p class="kicker">Coming soon</p>
+<p class="kicker">{"Do it for me" if PHASE2 else "Coming soon"}</p>
 <h2 id="notify-h">Track my deadlines and write my letters</h2>
 <p>Snap your ticket and we'll work out every deadline, write your appeal to the operator, then your POPLA or IAS appeal if it's rejected, and remind you before each date.</p>
 </div><div class="price">
 <p class="amt">£9.99</p><p>One ticket, start to finish. Not cancelled? Get £5 back.</p>
-<button class="btn btn-primary" type="button" id="pk-notify">Notify me</button>
-<p class="t-small" id="pk-notify-msg" aria-live="polite">We don't take your email yet. Pressing the button just tells us you want it. Bookmark this page: it goes live here.</p>
+{BUY if PHASE2 else NOTIFY_BTN}
 </div></div>
 </div></section>"""
 
