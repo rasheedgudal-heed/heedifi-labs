@@ -48,7 +48,7 @@ DEBT = [('dcbl', 'DCBL'), ('drp', 'DRP'), ('bw-legal', 'BW Legal')]
 E = html.escape
 
 
-def page(path, title, desc, h1, lede, body, kicker='Private parking tickets', faq=None, extra_ld=None, extra_src=()):
+def page(path, title, desc, h1, lede, body, kicker='Private parking tickets', faq=None, extra_ld=None, extra_src=(), noindex=False, script='parking.js', csp=None):
     url = f'{BASE}/{path}'
     ld = [{'@type': 'Organization', '@id': 'https://heedifi.com/#org', 'name': 'Heedifi Ltd', 'url': 'https://heedifi.com/',
            'email': 'info@heedifi.com', 'identifier': 'Companies House 17588604'},
@@ -70,7 +70,7 @@ def page(path, title, desc, h1, lede, body, kicker='Private parking tickets', fa
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{csp or CSP}">{'<meta name="robots" content="noindex">' if noindex else ''}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(title)}</title>
@@ -108,7 +108,7 @@ def page(path, title, desc, h1, lede, body, kicker='Private parking tickets', fa
 {faq_html}
 </main>
 <footer><div class="wrap wide"><div class="foot-legal"><p>&copy; 2026 Heedifi Ltd. Registered in England and Wales, company no. <a href="https://find-and-update.company-information.service.gov.uk/company/17588604" rel="noopener">17588604</a>. Registered office: 66 Paul Street, London, England, EC2A 4NA. Heedifi Ltd is not VAT registered. <a href="mailto:info@heedifi.com">info@heedifi.com</a>. <a href="/{ROOT}/privacy/">Privacy</a></p></div></div></footer>
-<script defer src="/js/parking.js"></script>
+<script defer src="/js/{script}"></script>
 <script defer src="/js/funnel.js" data-site="lab"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "228b13600c8a42739315859d781ea232"}}'></script>
 </body></html>
@@ -363,6 +363,54 @@ def main():
 </div></section>"""
     write('privacy', page(f'{ROOT}/privacy/', 'Privacy: parking ticket checker | Heedifi', 'What the Heedifi parking ticket pages collect: nothing personal.',
           'Privacy', 'These pages collect no personal data.', priv, kicker='Privacy'))
+
+    # Phase 2 pages: private case page and thanks page. Not linked or indexed; the API refuses them
+    # until PARKING_ON is switched on (after the ICO fee is paid).
+    api = 'https://heedifi-api.heedifi.workers.dev'
+    case_csp = CSP.replace(f'{api}/e', f'{api}/e {api}/parking/case {api}/parking/read {api}/parking/details {api}/parking/update').replace("img-src 'self' data:", "img-src 'self' data: blob:")
+    case_body = f"""<section><div class="wrap">
+<div class="tool" id="pc-app" aria-live="polite">
+<p id="pc-msg">Loading your case…</p>
+<div id="pc-photo" hidden>
+<h2>1. Your ticket</h2>
+<p>Take a clear photo of the front of your ticket or letter. We read it for you; you check the details.</p>
+<label for="pc-file">Photo of the ticket</label><input id="pc-file" type="file" accept="image/*" capture="environment">
+<p class="hint">We shrink the photo before sending. It is kept encrypted and deleted 90 days after your case closes.</p>
+<p><button class="btn btn-secondary btn-sm" type="button" id="pc-skip">Type the details instead</button></p>
+</div>
+<form id="pc-details" hidden novalidate>
+<h2>2. Check the details</h2>
+<div class="row"><div><label for="f-operator">Parking company</label><input id="f-operator" name="operator" maxlength="80" required></div>
+<div><label for="f-pcn">Notice number</label><input id="f-pcn" name="pcn" maxlength="40" required></div></div>
+<div class="row"><div><label for="f-vrm">Number plate</label><input id="f-vrm" name="vrm" maxlength="12" required></div>
+<div><label for="f-notice">How it arrived</label><select id="f-notice" name="notice" required><option value="">Choose</option><option value="windscreen">Left on the car</option><option value="postal">Posted to me</option></select></div></div>
+<div class="row"><div><label for="f-event">Date of parking</label><input id="f-event" name="event_date" type="date"></div>
+<div><label for="f-issue">Date on the notice</label><input id="f-issue" name="issue_date" type="date"></div></div>
+<div class="row"><div><label for="f-amount">Full amount (£)</label><input id="f-amount" name="amount" type="number" min="0" max="10000" step="0.01"></div>
+<div><label for="f-car">Car park</label><input id="f-car" name="car_park" maxlength="120"></div></div>
+<div><label for="f-name">Your name (for the letter)</label><input id="f-name" name="name" maxlength="100" required></div>
+<div><label for="f-ground">What happened</label><select id="f-ground" name="ground" required></select></div>
+<div><label for="f-story">In your own words <span class="opt">(optional)</span></label><textarea id="f-story" name="story" maxlength="2000"></textarea></div>
+<div><label for="f-evidence">Evidence you can attach, one per line <span class="opt">(optional)</span></label><textarea id="f-evidence" name="evidence" maxlength="900"></textarea></div>
+<button class="btn btn-primary" type="submit">Save and write my appeal</button>
+</form>
+<div id="pc-case" hidden>
+<h2>Your deadlines</h2><table class="t-table" id="pc-timeline"><tbody></tbody></table>
+<h2 id="pc-letter-h">Your appeal letter</h2>
+<textarea id="pc-letter" rows="16" readonly></textarea>
+<p><button class="btn btn-secondary btn-sm" type="button" id="pc-copy">Copy letter</button> <button class="btn btn-secondary btn-sm" type="button" id="pc-dl">Download letter</button></p>
+<h2>What's happened since?</h2>
+<div id="pc-updates"></div>
+</div>
+</div>
+<p class="labnote">General information and letters for you to send, not legal advice. You may have grounds to appeal; nobody can promise an outcome. We stop before court: we don't write court defences.</p>
+</div></section>"""
+    write('case', page(f'{ROOT}/case/', 'Your parking ticket case | Heedifi', 'Your private parking ticket case page.', 'Your parking ticket',
+          'Your private page: we work out your deadlines and write your letters.', case_body, kicker='Your case', noindex=True, script='parking-case.js', csp=case_csp))
+    thanks = f"""<section><div class="wrap"><div class="tool"><h2>Payment received</h2>
+<p>Check your email: we've sent your private case link and your receipt. Open it and take a photo of your ticket to start.</p>
+<p>Not there in a few minutes? Check spam, or email <a href="mailto:info@heedifi.com">info@heedifi.com</a>.</p></div></div></section>"""
+    write('thanks', page(f'{ROOT}/thanks/', 'Thank you | Heedifi', 'Payment received.', 'Thank you', 'Your parking ticket case is ready.', thanks, kicker='Payment received', noindex=True))
 
     with open(os.path.join('tools', 'parking-urls.txt'), 'w') as f:
         f.write('\n'.join(urls) + '\n')
