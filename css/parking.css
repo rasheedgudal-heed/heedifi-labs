@@ -1,0 +1,10 @@
+/* Parking ticket pages (labs /parking/) */
+.tool fieldset{border:1px solid var(--line);border-radius:var(--r-sm);padding:.75rem .9rem;margin:0}
+.tool fieldset[hidden]{display:none}
+.tool legend{font-weight:600;padding:0 .3rem}
+.tool label.choice{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin:.35rem 0;cursor:pointer}
+.tool label.choice input{width:auto;margin-top:.25rem;flex:none}
+.steps{padding-left:1.25rem}.steps li{margin:.6rem 0}
+.pk-ticks li{padding-left:1.4rem;position:relative}.pk-ticks li::before{content:"";position:absolute;left:0;top:.55rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--accent,#1f6f5c)}
+.pk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media (max-width:820px){.pk-cols{grid-template-columns:1fr}}
