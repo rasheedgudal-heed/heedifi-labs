@@ -176,10 +176,49 @@ CHECKER = f"""<section id="check" aria-labelledby="check-h"><div class="wrap">
 <p class="labnote">Runs in your browser: nothing you enter is sent to us or kept. You may have grounds to appeal; nobody can promise an outcome. Not legal advice.</p>
 </div></section>"""
 
+PRIV2 = """<section><div class="wrap">
+<h2 id="terms">1. What you buy</h2>
+<p>The parking ticket service costs £9.99 for one private parking charge. Heedifi Ltd (company no. 17588604, 66 Paul Street, London EC2A 4NA) provides it. You get a private web page, sent by email, where you:</p>
+<ul class="t-list pk-ticks">
+<li>add a photo of your notice, and we read the details for you to check;</li>
+<li>get your deadlines, and email reminders 7 days and 2 days before each one;</li>
+<li>get an appeal letter to the operator, based on what you tell us happened and the Private Parking Code of Practice;</li>
+<li>if the operator rejects it, get a second-stage appeal for POPLA or IAS, whichever the rejection letter names.</li>
+</ul>
+<p>You send the letters yourself. We don't contact the operator for you, and we stop at POPLA or IAS: we don't write court defences.</p>
+<h2 id="advice">2. Not legal advice</h2>
+<p>This is general information and template letters, not legal advice. You may have grounds to appeal, but nobody can promise an outcome. If you get court papers, get advice, for example from Citizens Advice.</p>
+<h2 id="refunds">3. Refunds and "Not cancelled? Get £5 back"</h2>
+<ul class="t-list pk-ticks">
+<li><strong>Changed your mind:</strong> email <a href="mailto:info@heedifi.com">info@heedifi.com</a> within 14 days of paying for a full refund.</li>
+<li><strong>£5 back:</strong> if you sent the POPLA or IAS appeal we wrote and the final decision does not cancel the charge, upload that decision on your page and £5 is refunded to your card automatically. Once per order.</li>
+<li>Refunds go back to the card you paid with. Banks usually take 3 to 10 working days to show them.</li>
+</ul>
+<h2 id="privacy">4. What we keep, why, and for how long</h2>
+<ul class="t-list pk-ticks">
+<li><strong>Your email address and order:</strong> to send your private link, receipt, reminders and refunds. Payment is taken by Revolut; we never see your card number.</li>
+<li><strong>Your ticket photo and details</strong> (name on the notice, number plate, notice number, operator, dates, amounts, what happened and any final decision you upload): to read the notice, work out deadlines and write your letters.</li>
+<li><strong>Why we may use it:</strong> to provide the service you paid for (contract), and to keep order and refund records the law requires (legal obligation).</li>
+<li><strong>Security:</strong> case details and photos are stored encrypted. Your page opens only with the private link in your email.</li>
+<li><strong>How long:</strong> case details and photos are deleted 90 days after your case closes, or 13 months after you paid if it never closes. Order and payment records are kept for 6 years for tax.</li>
+</ul>
+<h2 id="processors">5. Who helps us</h2>
+<ul class="t-list pk-ticks">
+<li><strong>Cloudflare:</strong> hosting and the encrypted database.</li>
+<li><strong>Anthropic:</strong> reads the photo of your notice. Anthropic is in the USA, so the photo is sent outside the UK under Anthropic's data processing terms, which include safeguards for international transfers. Anthropic does not use it to train its models.</li>
+<li><strong>Resend:</strong> sends our emails (EU region).</li>
+<li><strong>Revolut:</strong> takes payments and refunds.</li>
+</ul>
+<h2 id="rights">6. Your rights</h2>
+<p>You can ask for a copy of your data, ask us to correct it, or ask us to delete your case early: email <a href="mailto:info@heedifi.com">info@heedifi.com</a>. If you're unhappy with how we handle your data, you can complain to the Information Commissioner's Office (ico.org.uk).</p>
+<h2 id="pages">7. The free pages</h2>
+<p>The free checker runs in your browser and your answers never leave your device. Page counts are anonymous, with no cookies. Cloudflare Web Analytics gives cookie-free page statistics.</p>
+<p>Questions: <a href="mailto:info@heedifi.com">info@heedifi.com</a>. Heedifi Ltd, 66 Paul Street, London EC2A 4NA.</p>
+</div></section>"""
 NOTIFY_BTN = """<button class="btn btn-primary" type="button" id="pk-notify">Notify me</button>
 <p class="t-small" id="pk-notify-msg" aria-live="polite">We don't take your email yet. Pressing the button just tells us you want it. Bookmark this page: it goes live here.</p>"""
 BUY = """<a class="btn btn-primary btn-lg paylink" data-plan="pk_ticket" href="mailto:info@heedifi.com?subject=Parking%20ticket%20service%20(%C2%A39.99)">Start my appeal: £9.99</a>
-<p class="t-small">Secure card payment by Revolut. Full refund within 14 days if you change your mind.</p>"""
+<p class="t-small">Secure card payment by Revolut. Full refund within 14 days if you change your mind. By paying you agree to the <a href="/parking/privacy/">terms and privacy notice</a>. Not legal advice.</p>"""
 NOTIFY = f"""<section id="notify" aria-labelledby="notify-h" class="alt"><div class="wrap">
 <div class="offer"><div>
 <p class="kicker">{"Do it for me" if PHASE2 else "Coming soon"}</p>
@@ -368,8 +407,12 @@ def main():
 </ul>
 <p>Questions: <a href="mailto:info@heedifi.com">info@heedifi.com</a>. Heedifi Ltd, 66 Paul Street, London EC2A 4NA.</p>
 </div></section>"""
-    write('privacy', page(f'{ROOT}/privacy/', 'Privacy: parking ticket checker | Heedifi', 'What the Heedifi parking ticket pages collect: nothing personal.',
-          'Privacy', 'These pages collect no personal data.', priv, kicker='Privacy'))
+    if PHASE2:
+        write('privacy', page(f'{ROOT}/privacy/', 'Terms and privacy: parking ticket service | Heedifi', 'Terms of the £9.99 Heedifi parking ticket service and what personal data it holds, why, and for how long.',
+              'Terms and privacy', 'What you buy, how refunds work, and what we keep about you and your ticket.', PRIV2, kicker='Terms and privacy'))
+    else:
+        write('privacy', page(f'{ROOT}/privacy/', 'Privacy: parking ticket checker | Heedifi', 'What the Heedifi parking ticket pages collect: nothing personal.',
+              'Privacy', 'These pages collect no personal data.', priv, kicker='Privacy'))
 
     # Phase 2 pages: private case page and thanks page. Not linked or indexed; the API refuses them
     # until PARKING_ON is switched on (after the ICO fee is paid).
